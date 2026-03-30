@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="تفاصيل خدمات ريتالكو التجارية - تعرف على كافة الخدمات الإلكترونية الحكومية والأعمال بالتفصيل.">
+    <title>تفاصيل الخدمات | شركة ريتالكو التجارية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .lang-switcher-select {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            padding: 5px 10px;
+            border-radius: var(--border-radius-sm);
+            color: var(--text-main);
+            font-family: inherit;
+            font-weight: 500;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+            margin-top: 5px;
+        }
+
+        .lang-switcher-select:hover {
+            border-color: var(--primary);
+        }
+
+        [data-theme='dark'] .lang-switcher-select {
+            background-color: var(--bg-secondary);
+        }
+
+        .lang-switcher-select option {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .top-banner {
+            background: var(--gradient-primary);
+            color: #070A11;
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            z-index: 1001;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-shadow: 0 2px 10px var(--primary-glow);
+        }
+
+        .top-banner a {
+            color: #070A11 !important;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            margin-right: 15px;
+            font-weight: 800 !important;
+        }
+
+        .navbar {
+            top: 42px !important;
+        }
+
+        @media (max-width: 480px) {
+            .logo span { display: none; }
+            .logo-img { height: 35px; }
+            .nav-buttons { gap: 0.5rem; }
+            .lang-switcher-select { padding: 2px 5px !important; font-size: 0.85rem; }
+            .top-banner { font-size: 0.75rem; padding: 6px; }
+            .navbar { top: 30px !important; padding: 0.5rem 0; }
+        }
+
+        .service-detail-section {
+            padding: 10rem 0 6rem;
+            min-height: 100vh;
+        }
+
+        .service-detail-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 3rem;
+            margin-bottom: 4rem;
+            backdrop-filter: blur(10px);
+            scroll-margin-top: 120px;
+            transition: var(--transition);
+            display: block; /* Hidden via JS if filtered */
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+        }
+
+        .detail-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            color: #fff;
+            border-radius: var(--border-radius);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            box-shadow: 0 10px 20px var(--primary-glow);
+        }
+
+        .detail-title h2 {
+            font-size: 2.2rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-body h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--primary-main);
+        }
+
+        .detail-body p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            margin-top: 0.3rem;
+            font-size: 1.25rem;
+        }
+
+        .show-all-btn {
+            display: none;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .detail-header { flex-direction: column; text-align: center; }
+            .detail-title h2 { font-size: 1.8rem; }
+            .service-detail-card { padding: 1.5rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Top Announcement Banner -->
+    <div class="top-banner">
+        <span data-trn-key="banner1">🎉 مرحباً بك في ريتالكو - منصتك الموثوقة لإنجاز المعاملات بسرعة وأمان عالٍ!</span>
+        <a href="#services" data-trn-key="banner2">اطلب خدمتك الآن</a>
+    </div>
+
+    <div class="bg-glow blob-1"></div>
+    <div class="bg-glow blob-2"></div>
+
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Logo/90310530168%20(1).png" alt="شعار شركة ريتالكو التجارية" class="logo-img">
+                <span data-trn-key="retalco">ريتالكو</span>
+            </a>
+            <nav class="nav-links">
+                <a href="index.html#home" data-trn-key="nav_home">الرئيسية</a>
+                <a href="index.html#services" data-trn-key="nav_services">خدماتنا</a>
+                <a href="index.html#features" data-trn-key="nav_features">مميزاتنا</a>
+                <a href="index.html#contact" data-trn-key="nav_contact">تواصل معنا</a>
+            </nav>
+            <div class="nav-buttons">
+                <select id="custom-lang-selector" class="lang-switcher-select">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                </select>
+                <button class="btn btn-outline" id="theme-toggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="btn btn-primary" onclick="window.location.href='index.html#services'" data-trn-key="request_service">اطلب خدمتك</button>
+            </div>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <div class="mobile-nav" id="mobile-nav">
+            <a href="index.html#home" class="mobile-link" data-trn-key="nav_home">الرئيسية</a>
+            <a href="index.html#services" class="mobile-link" data-trn-key="nav_services">خدماتنا</a>
+            <a href="index.html#features" class="mobile-link" data-trn-key="nav_features">مميزاتنا</a>
+            <a href="index.html#contact" class="mobile-link" data-trn-key="nav_contact">تواصل معنا</a>
+        </div>
+    </header>
+
+    <section class="service-detail-section">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">تفاصيل <span class="text-gradient" id="dynamic-title">الخدمة</span></h1>
+                <p class="section-desc" id="dynamic-desc">نقدم لك شرحاً وافياً حول الخدمة المختارة لضمان حصولك على أفضل تجربة.</p>
+                <div class="show-all-btn" id="show-all-container">
+                    <a href="services.html" class="btn btn-secondary">عرض جميع الخدمات</a>
+                </div>
+            </div>
+
+            <!-- Absher -->
+            <div class="service-detail-card" id="absher">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <div class="detail-title"><h2>أبشر وأبشر أعمال</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>منصة أبشر هي بوابتك الرقمية لكافة التعاملات مع وزارة الداخلية. سواء كنت فرداً أو صاحب منشأة، نحن نؤمن لك السرعة والدقة.</p>
+                    <h3>قائمة الخدمات المتاحة:</h3>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تجديد وطباعة الإقامات.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>إصدار تأشيرات (خروج وعودة / نهائي).</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>بلاغات التغيب ونقل المعلومات.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تحديث الجوازات وتمديد الزيارات.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Makkah Permits -->
+            <div class="service-detail-card" id="makkah">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-kaaba"></i></div>
+                    <div class="detail-title"><h2>بوابة تصاريح دخول مكة</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>خدمة استخراج تصاريح دخول العاصمة المقدسة خلال المواسم والأنظمة المقررة لضمان سهولة الحركة والعمل.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تصاريح العمالة والشركات.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تصاريح المقيمين غير المسجلين بمكة.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>متابعة الطلبات المرفوضة وإعادة رفعها.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Qiwa -->
+            <div class="service-detail-card" id="qiwa">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="detail-title"><h2>منصة قوى (Qiwa)</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>المنصة الموحدة لخدمات قطاع العمل في المملكة. ندير لك علاقتك مع الموظفين والوزارة بكافة التفاصيل.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>توثيق العقود الوظيفية.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>إصدار التأشيرات المهنية والفورية.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تغيير المهن وتعديل بيانات المنشأة.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Mudad -->
+            <div class="service-detail-card" id="mudad">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-money-check-dollar"></i></div>
+                    <div class="detail-title"><h2>منصة مدد</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>نظام حماية الأجور وإدارة الرواتب. نضمن توافق منشأتك مع أنظمة الدولة وتجنب الغرامات.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>رفع ملفات حماية الأجور (WPS).</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>توثيق عقود الرواتب والمدفوعات.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>معالجة التبريرات النظامية.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Traffic -->
+            <div class="service-detail-card" id="traffic">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-car"></i></div>
+                    <div class="detail-title"><h2>الخدمات المرورية</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>كل ما يتعلق بمركبتك ورخصتك في مكان واحد. ننجز معاملات المرور في وقت قياسي.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>نقل الملكية وتجديد الاستمارة.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>إصدار وتجديد رخص القيادة.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تأمين المركبات والاعتراض على المخالفات.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Ajeer -->
+            <div class="service-detail-card" id="ajeer">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-users-gear"></i></div>
+                    <div class="detail-title"><h2>منصة أجير</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>تنظيم العمل المؤقت وتوثيق إعارة الخدمات بين المنشآت بفعالية وأمان نظامي.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>إصدار وتجديد إشعارات أجير.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>توثيق عقود الإعارة والعمل المؤقت.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Commerce -->
+            <div class="service-detail-card" id="commerce">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-building"></i></div>
+                    <div class="detail-title"><h2>وزارة التجارة والبلدية</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>تأسيس وتطوير المنشآت والشركات. ننهي لك كافة الإجراءات الحكومية لتبدأ عملك فوراً.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>إصدار وتجديد السجلات التجارية.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>تأسيس الشركات وتعديل عقود التأسيس.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>الرخص البلدية وتصاريح الدفاع المدني.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Najiz -->
+            <div class="service-detail-card" id="najiz">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="detail-title"><h2>منصة ناجز العدلية</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>الخدمات القضائية والعدلية الإلكترونية. نضمن لك الخصوصية التامة والاحترافية في التعامل.</p>
+                    <div class="features-grid">
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>إصدار الوكالات وتوثيق العقود.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>رفع الدعاوى ومتابعة طلبات التنفيذ.</span></div>
+                        <div class="feature-item"><i class="fa-solid fa-check"></i> <span>الإفراغات العقارية والرهن.</span></div>
+                    </div>
+                    <div style="margin-top: 2rem;"><a href="chat.html" class="btn btn-primary btn-order" data-trn-key="order_service" style="text-decoration: none; display: flex; align-items: center; justify-content: center; max-width: 250px;">اطلب هذه الخدمة</a></div>
+                </div>
+            </div>
+
+            <!-- Misc -->
+            <div class="service-detail-card" id="misc">
+                <div class="detail-header">
+                    <div class="detail-icon"><i class="fa-solid fa-ellipsis"></i></div>
+                    <div class="detail-title"><h2>خدمات عامة أخرى</h2></div>
+                </div>
+                <div class="detail-body">
+                    <p>نغطي كافة الخدمات التي لم تذكر أعلاه. تواصل معنا وسنجد الحل المناسب لك.</p>
+                    <div style="margin-top: 2rem;"><button class="btn btn-primary btn-order" data-trn-key="order_service">تواصل لطلب الخدمة</button></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="logo">
+                        <img src="Logo/90310530168%20(1).png" alt="شعار شركة ريتالكو التجارية" class="logo-img">
+                        <span data-trn-key="retalco">ريتالكو</span>
+                    </a>
+                    <p data-trn-key="footer_desc">المنصة الرائدة في المملكة العربية السعودية لتقديم كافة الخدمات الإلكترونية الحكومية والعامة بكل موثوقية واحترافية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/966555482290" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-trn-key="quick_links">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="index.html#home" data-trn-key="nav_home">الرئيسية</a></li>
+                        <li><a href="index.html#services" data-trn-key="nav_services">الخدمات</a></li>
+                        <li><a href="index.html#features" data-trn-key="nav_features">المميزات</a></li>
+                        <li><a href="#" data-trn-key="faq">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-trn-key="top_services">أهم الخدمات</h4>
+                    <ul>
+                        <li><a href="#" data-trn-key="establish_companies">تأسيس الشركات</a></li>
+                        <li><a href="#" data-trn-key="absher_platform">منصة أبشر</a></li>
+                        <li><a href="#">منصة قوى</a></li>
+                        <li><a href="#">هيئة الزكاة والدخل</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-trn-key="nav_contact">تواصل معنا</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 55 548 2290</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 53 357 7321</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 55 078 2779</span></li>
+                        <li><i class="fa-solid fa-envelope"></i> altakafulalarabi@gmail.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> <span data-trn-key="makkah">مكة المكرمة، المملكة العربية السعودية</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-trn-key="copyright">© 2024 منصة شركة ريتالكو التجارية للخدمات الإلكترونية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal-title" data-trn-key="order_title">طلب خدمة</h3>
+            <p class="modal-sub" data-trn-key="order_sub">يرجى تعبئة البيانات التالية وسنقوم بالتواصل معك فوراً.</p>
+            <form id="order-form">
+                <div class="form-group"><label data-trn-key="full_name">الاسم الكامل</label><input type="text" id="order-name" data-trn-placeholder="enter_name" required></div>
+                <div class="form-group"><label data-trn-key="phone_number">رقم الجوال</label><input type="tel" id="order-phone" required></div>
+                <div class="form-group"><label data-trn-key="req_service_label">الخدمة المطلوبة</label>
+                    <select id="order-service" required>
+                        <option value="" data-trn-key="choose_service">اختر الخدمة...</option>
+                        <option>أبشر وأبشر أعمال</option><option>بوابة تصاريح دخول مكة</option><option>منصة أجير</option><option>منصة قوى</option><option>منصة مدد</option><option data-trn-key="traffic_opt">الخدمات المرورية</option><option>رخص القيادة والكشف الطبي</option><option>خدمات الجوازات</option><option>خدمات التأمين</option><option>خدمات منصة ناجز</option><option>خدمات عامة متفرقة</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-trn-key="confirm_order">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <a href="chat.html" class="floating-chat"><i class="fa-solid fa-comments"></i></a>
+    <a href="https://wa.me/966555482290" target="_blank" class="floating-whatsapp" style="bottom: 100px;"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash;
+            const cards = document.querySelectorAll('.service-detail-card');
+            const showAllBtn = document.getElementById('show-all-container');
+            const dynamicTitle = document.getElementById('dynamic-title');
+
+            function applyFilter() {
+                const currentHash = window.location.hash;
+                if (currentHash && currentHash.length > 1) {
+                    const targetId = currentHash.substring(1).toLowerCase();
+                    let found = false;
+                    cards.forEach(card => {
+                        if (card.id.toLowerCase() === targetId) {
+                            card.style.display = 'block';
+                            found = true;
+                            // Change main page title based on service
+                            const titleText = card.querySelector('h2').innerText;
+                            dynamicTitle.innerText = titleText;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    if (found) {
+                        showAllBtn.style.display = 'block';
+                        window.scrollTo(0, 0);
+                    }
+                } else {
+                    cards.forEach(card => card.style.display = 'block');
+                    showAllBtn.style.display = 'none';
+                    dynamicTitle.innerText = 'خدماتنا';
+                }
+            }
+
+            applyFilter();
+            window.addEventListener('hashchange', applyFilter);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز المساعدة المباشرة | ريتالكو</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --chat-sidebar-width: 400px;
+            --chat-header-h: 90px;
+            --chat-footer-h: 110px;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            /* fallback light */
+            --primary-gradient: linear-gradient(135deg, #00E289, #00A566);
+            --primary-glow: rgba(0, 226, 137, 0.4);
+        }
+
+        [data-theme='dark'] {
+            --glass-bg: rgba(13, 18, 31, 0.85);
+            --border-color: rgba(255, 255, 255, 0.05);
+            --bg-main: #070A11;
+            --bg-secondary: #0D121F;
+            --text-main: #F8FAFC;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Tajawal', sans-serif;
+            margin: 0 !important;
+            padding: 0 !important;
+            box-sizing: border-box;
+            transition: all 0.4s ease;
+        }
+
+        .chat-app {
+            display: grid;
+            grid-template-columns: var(--chat-sidebar-width) 1fr;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .chat-sidebar {
+            background: var(--glass-bg);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 20;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .sidebar-header {
+            padding: 2.5rem 2rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .chat-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem 1rem;
+        }
+
+        .chat-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-bottom: 12px;
+            border: 1px solid transparent;
+        }
+
+        .chat-item:hover,
+        .chat-item.active {
+            background: rgba(0, 226, 137, 0.08);
+            transform: translateX(-5px);
+            border-color: rgba(0, 226, 137, 0.15);
+        }
+
+        .avatar-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #070A11;
+            /* Dark icon */
+            font-size: 1.6rem;
+            position: relative;
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .pulse-online {
+            position: absolute;
+            bottom: 3px;
+            right: 3px;
+            width: 16px;
+            height: 16px;
+            background: #00E289;
+            border: 3px solid var(--bg-main);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00E289;
+        }
+
+        /* Main Chat Area */
+        .chat-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .chat-main::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 226, 137, 0.03), transparent 60%);
+            pointer-events: none;
+        }
+
+        .chat-header {
+            height: var(--chat-header-h);
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .chat-content {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            scroll-behavior: smooth;
+        }
+
+        /* Message Bubbles */
+        .bubble {
+            max-width: 65%;
+            padding: 1.2rem 1.8rem;
+            border-radius: 24px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .bubble.received {
+            align-self: flex-start;
+            background: var(--glass-bg);
+            color: var(--text-main);
+            border-bottom-right-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .bubble.sent {
+            align-self: flex-end;
+            background: var(--primary-gradient);
+            color: #070A11;
+            /* Dark text for contrast */
+            font-weight: 500;
+            border-bottom-left-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0, 226, 137, 0.25);
+        }
+
+        .msg-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            display: block;
+            margin-top: 8px;
+            text-align: left;
+            font-weight: 400;
+        }
+
+        /* Footer Input */
+        .chat-footer {
+            height: var(--chat-footer-h);
+            padding: 0 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1.3rem 1.8rem;
+            border-radius: 35px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-main);
+            outline: none;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .input-group input:focus {
+            border-color: #00E289;
+            box-shadow: 0 0 0 4px rgba(0, 226, 137, 0.1), inset 0 2px 5px rgba(0, 0, 0, 0.02);
+        }
+
+        .action-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: none;
+            background: var(--bg-secondary);
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .action-btn:hover {
+            background: rgba(0, 226, 137, 0.1);
+            color: #00E289;
+            border-color: #00E289;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 226, 137, 0.2);
+        }
+
+        .send-btn {
+            background: var(--primary-gradient);
+            color: #070A11 !important;
+            border: none;
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .send-btn:hover {
+            background: var(--primary-gradient);
+            color: #070A11 !important;
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0, 226, 137, 0.4);
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            top: 70px;
+            left: 2.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            width: 250px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .profile-dropdown.show {
+            display: flex;
+        }
+
+        .profile-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .profile-item i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* Voice Recording Animation */
+        .voice-overlay {
+            position: absolute;
+            bottom: 130px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #EF4444;
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 40px;
+            display: none;
+            align-items: center;
+            gap: 1.2rem;
+            box-shadow: 0 15px 30px rgba(239, 68, 68, 0.4);
+            z-index: 100;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .v-dot {
+            width: 12px;
+            height: 12px;
+            background: white;
+            border-radius: 50%;
+            animation: v-pulse 1.2s infinite ease-in-out;
+        }
+
+        @keyframes v-pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 0.5;
+                box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chat-sidebar {
+                display: none;
+            }
+
+            .chat-app {
+                grid-template-columns: 1fr;
+            }
+
+            .bubble {
+                max-width: 85%;
+            }
+
+            .chat-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="light">
+    <div class="chat-app">
+        <aside class="chat-sidebar">
+            <div class="sidebar-header">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <a href="index.html" class="action-btn"><i class="fa-solid fa-arrow-right"></i></a>
+                    <h2 style="margin:0;">المحادثات</h2>
+                    <button class="action-btn" id="theme-btn-chat"><i class="fa-solid fa-moon"></i></button>
+                </div>
+                <div class="input-group">
+                    <input type="text" placeholder="البحث في الرسائل...">
+                </div>
+            </div>
+            <div class="chat-list">
+                <div class="chat-item active">
+                    <div class="avatar-circle"><i class="fa-solid fa-headset"></i>
+                        <div class="pulse-online"></div>
+                    </div>
+                    <div class="chat-info">
+                        <h4 style="margin:0;">الدعم المباشر</h4>
+                        <p style="margin:5px 0 0; font-size:0.85rem; color:var(--text-muted);">متصل الآن للمساعدة</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <header class="chat-header">
+                <div style="display:flex; align-items:center; gap:1rem;">
+                    <div class="avatar-circle" style="width:45px; height:45px; font-size:1.2rem;"><i
+                            class="fa-solid fa-headset"></i></div>
+                    <div>
+                        <h3 style="margin:0; font-size:1.1rem;">فريق خدمة عملاء ريتالكو</h3>
+                        <span style="font-size:0.8rem; color:#10b981;">● يرد عادةً في مدة أقل من دقيقة</span>
+                    </div>
+                </div>
+                <div style="display:flex; gap:0.5rem;">
+                    <button class="action-btn" onclick="openCallModal()"><i class="fa-solid fa-phone"></i></button>
+                    <button class="action-btn" id="chat-opts-btn"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                </div>
+            </header>
+
+            <div class="profile-dropdown" id="profile-drop">
+                <div
+                    style="text-align:center; padding-bottom:10px; border-bottom:1px solid var(--border-color); margin-bottom:10px;">
+                    <div class="avatar-circle" style="width:50px; height:50px; margin:0 auto 10px; font-size:1.5rem;"><i
+                            class="fa-solid fa-user"></i></div>
+                    <h4 style="margin:5px 0;">الملف التعريفي للعميل</h4>
+                </div>
+                <div class="profile-item"><i class="fa-solid fa-clock"></i> <span>متصل منذ: 5 دقائق</span></div>
+                <div class="profile-item"><i class="fa-solid fa-globe"></i> <span>المنطقة: الرياض، السعودية</span></div>
+                <div class="profile-item"><i class="fa-solid fa-desktop"></i> <span>الجهاز: كمبيوتر شخصي</span></div>
+                <button class="btn btn-outline btn-sm"
+                    style="width:100%; margin-top:10px; padding:8px; border-radius:10px;"
+                    onclick="document.getElementById('profile-drop').classList.remove('show');">إغلاق وتحديث</button>
+            </div>
+
+            <div class="chat-content" id="chat-box">
+                <div class="bubble received">
+                    مرحباً بك في شركة ريتالكو التجارية! 🌟<br>
+                    نسعد بخدمتك في كافة المعاملات الإلكترونية والحكومية. كيف نستطيع مساعدتك اليوم؟
+                    <span class="msg-time">الآن</span>
+                </div>
+            </div>
+
+            <div class="voice-overlay" id="voice-ui">
+                <div class="v-dot"></div>
+                <span>جاري تسجيل صوتك...</span>
+                <span id="v-timer">0:00</span>
+            </div>
+
+            <footer class="chat-footer">
+                <button class="action-btn" id="attach-btn" title="إرفاق ملف أو صورة"><i
+                        class="fa-solid fa-paperclip"></i></button>
+                <div class="input-group">
+                    <input type="text" id="user-msg-input" placeholder="اكتب طلبك هنا بكل وضوح...">
+                </div>
+                <button class="action-btn" id="mic-btn" title="تسجيل صوتي"><i
+                        class="fa-solid fa-microphone"></i></button>
+                <button class="action-btn send-btn" id="chat-send-trigger"><i
+                        class="fa-solid fa-paper-plane"></i></button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="call-modal-chat"
+        style="position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(5px); z-index:1000; display:none; justify-content:center; align-items:center;">
+        <div
+            style="background:var(--card-bg); padding:3rem; border-radius:30px; text-align:center; max-width:400px; width:90%;">
+            <div class="avatar-circle" style="margin:0 auto 1.5rem; width:80px; height:80px; font-size:2.5rem;"><i
+                    class="fa-solid fa-phone-volume"></i></div>
+            <h2>تواصل معنا صوتياً</h2>
+            <p style="color:var(--text-muted); margin-bottom:2rem;">يمكنك الاتصال بالأرقام المباشرة لفريقنا:</p>
+            <div style="display:grid; gap:10px;">
+                <a href="tel:+966555482290"
+                    style="display:block; padding:1.2rem; background:var(--bg-secondary); border-radius:15px; text-decoration:none; color:var(--text-main); font-weight:800;">+966
+                    55 548 2290</a>
+                <a href="tel:+966533577321"
+                    style="display:block; padding:1.2rem; background:var(--bg-secondary); border-radius:15px; text-decoration:none; color:var(--text-main); font-weight:800;">+966
+                    53 357 7321</a>
+                <a href="tel:+966550782779"
+                    style="display:block; padding:1.2rem; background:var(--bg-secondary); border-radius:15px; text-decoration:none; color:var(--text-main); font-weight:800;">+966
+                    55 078 2779</a>
+            </div>
+            <button onclick="closeCallModal()"
+                style="margin-top:2rem; border:none; background:none; cursor:pointer; color:#ef4444; font-weight:700;">إغلاق
+                النافذة</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById('chat-box');
+        const msgInp = document.getElementById('user-msg-input');
+        const sendBtn = document.getElementById('chat-send-trigger');
+        const tBtn = document.getElementById('theme-btn-chat');
+        const micBtn = document.getElementById('mic-btn');
+        const vUI = document.getElementById('voice-ui');
+
+        // Sync logic
+        let count = -1;
+        function loadFullChat() {
+            const logs = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+            chatBox.innerHTML = '';
+            logs.forEach(msg => {
+                const b = document.createElement('div');
+                const side = msg.sender === 'client' ? 'sent' : 'received';
+                b.className = `bubble ${side}`;
+                const timeStr = msg.timestamp ? new Date(msg.timestamp).toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' }) : new Date().toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+                b.innerHTML = `${msg.text}<span class="msg-time">${timeStr}</span>`;
+                chatBox.appendChild(b);
+            });
+            requestAnimationFrame(() => {
+                chatBox.scrollTo({ top: chatBox.scrollHeight, left: 0, behavior: 'smooth' });
+            });
+            count = logs.length;
+        }
+
+        loadFullChat();
+
+        setInterval(() => {
+            const logs = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+            if (logs.length !== count) {
+                loadFullChat();
+            }
+        }, 1000);
+
+        function appendM(text, side = 'sent', saveToLog = true) {
+            if (saveToLog) {
+                const logs = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+                logs.push({ text, sender: side === 'sent' ? 'client' : 'admin', timestamp: Date.now() });
+                localStorage.setItem('retalco_chat_sync', JSON.stringify(logs));
+                // Load immediately locally
+                loadFullChat();
+            }
+        }
+
+        sendBtn.onclick = () => {
+            const txt = msgInp.value.trim();
+            if (!txt) return;
+            appendM(txt, 'sent');
+            msgInp.value = '';
+
+            // Auto Reply
+            setTimeout(() => {
+                let r = "تلقينا رسالتك بنجاح. سيقوم فريقنا بمراجعة طلبك والرد بأسرع وقت.";
+                const lower = txt.toLowerCase();
+                const has = (words) => words.some(w => lower.includes(w));
+
+                if (has(["أبشر", "اقامة", "تجديد", "خروج", "عودة", "جواز", "تاشير", "مرور"]))
+                    r = "بخصوص الخدمات الحكومية (أبشر، جوازات، مرور)، يمكننا تنفيذ طلبك (تجديد، إصدار، تأشيرات) فوراً. يرجى تزويدنا برقم الطلب أو الهوية للبدء.";
+                else if (has(["سعر", "كم", "بكم", "تكلفة", "رسوم", "غالي"]))
+                    r = "نحرص في ريتالكو على تقديم أفضل الخدمات بأسعار مرنة وتنافسية تبدأ من 50 ريال. هل ترغب في عرض سعر مفصل لطلبك؟";
+                else if (has(["سلام", "مرحبا", "اهلاً", "هلا", "مراحب", "السلام"]))
+                    r = "وعليكم السلام ورحمة الله! أهلاً بك في منصة ريتالكو للخدمات الإلكترونية، كيف يمكننا إسعادك وخدمتك اليوم؟";
+                else if (has(["قوى", "عقد", "توثيق", "اجير", "مدد", "مكتب عمل"]))
+                    r = "لدينا فريق مختص بمنصات الأعمال (قوى، أجير، مدد). يمكننا نقل الكفالات، توثيق العقود، وإدارة الأجور. أرسل تفاصيل المنشأة لو سمحت.";
+                else if (has(["ناجز", "وكالة", "دعوى", "محكمة", "تصديق", "نفاذ"]))
+                    r = "خدمات منصة ناجز تُعالج بكل موثوقية وسرية تامة. نرجو تحديد المطلوب (وكالة، دعوى، استعلام) لنقوم بخدمتك حالاً.";
+                else if (has(["تجار", "سجل", "بلدي", "رخصة", "شركة", "مؤسسة"]))
+                    r = "ندعم كافة متطلبات الأعمال من تأسيس الشركات، وإصدار أو تجديد السجلات التجارية والرخص البلدية.";
+                else if (has(["دفع", "تحويل", "صراف", "بنك", "مدى", "فيزا", "ابل باي", "بطاقة"]))
+                    r = "دفعك آمن ومضمون! نوفر الدفع عبر (مدى، Apple Pay، تحويل بنكي) بعد التأكد من تفاصيل طلبك والشروع في التعامل.";
+                else if (has(["مشكلة", "عطل", "مساعدة", "شكوى", "خطأ"]))
+                    r = "نعتذر إن واجهت أي صعوبة! الرجاء توضيح المشكلة أو إرفاق لقطة شاشة (Screenshot) وسنقوم بحلها فوراً وبأولولية قصوى.";
+
+                const currentLogs = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+                if (currentLogs.length > 0 && currentLogs[currentLogs.length - 1].sender === 'admin' && currentLogs[currentLogs.length - 1].text === r) return;
+
+                appendM(r, 'received', true);
+            }, 1000);
+        };
+
+        msgInp.onkeypress = (e) => { if (e.key === 'Enter') sendBtn.onclick(); };
+
+        // Profile drop logic
+        document.getElementById('chat-opts-btn').onclick = () => {
+            document.getElementById('profile-drop').classList.toggle('show');
+        };
+
+        // Attachment visual dummy logic
+        document.getElementById('attach-btn').onclick = () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*,video/*,.pdf,.doc';
+            input.onchange = (e) => {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            appendM(`<img src="${event.target.result}" style="max-width:200px; display:block; border-radius:10px; margin-bottom:5px;" />`, 'sent');
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        appendM(`📄 تم إرفاق ملف: ${file.name}`, 'sent');
+                    }
+                }
+            };
+            input.click();
+        };
+
+        // Theme
+        tBtn.onclick = () => {
+            const curr = document.body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', curr);
+            localStorage.setItem('theme', curr);
+        };
+        if (localStorage.getItem('theme')) document.body.setAttribute('data-theme', localStorage.getItem('theme'));
+
+        // Voice
+        let isRec = false;
+        micBtn.onclick = () => {
+            isRec = !isRec;
+            vUI.style.display = isRec ? 'flex' : 'none';
+            micBtn.style.color = isRec ? '#ef4444' : '';
+            if (!isRec) appendM("🎤 رسالة صوتية (تتم المعالجة...)", 'sent');
+        };
+
+        function openCallModal() { document.getElementById('call-modal-chat').style.display = 'flex'; }
+        function closeCallModal() { document.getElementById('call-modal-chat').style.display = 'none'; }
+    </script>
+</body>
+
+</html>
