@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول | ريتالكو</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-glow: rgba(16, 185, 129, 0.4);
+            --bg-dark: #020617;
+            --card-glass: rgba(15, 23, 42, 0.7);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg-dark);
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .bg-blobs {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            filter: blur(100px);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: drift 20s infinite alternate;
+        }
+
+        .blob-1 { background: radial-gradient(circle, #10b981, transparent); top: -200px; right: -100px; }
+        .blob-2 { background: radial-gradient(circle, #064e3b, transparent); bottom: -200px; left: -100px; }
+        .blob-3 { background: radial-gradient(circle, #d4af37, transparent); top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.2; }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -60px) scale(1.1); }
+        }
+
+        .auth-card {
+            background: var(--card-glass);
+            width: 90%;
+            max-width: 440px;
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(25px);
+            z-index: 10;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            transition: 0.4s ease;
+            position: relative;
+        }
+
+        @media (max-width: 480px) {
+            .auth-card {
+                padding: 2rem 1.5rem;
+                width: 92%;
+            }
+            .auth-header h1 { font-size: 1.5rem; }
+            .auth-header img { height: 60px; }
+        }
+
+        .auth-header { text-align: center; margin-bottom: 2.5rem; }
+        .auth-header img { height: 75px; margin-bottom: 1.2rem; filter: drop-shadow(0 0 10px var(--primary-glow)); }
+        .auth-header h1 { color: #fff; font-size: 1.8rem; font-weight: 800; margin: 0; }
+        .auth-header p { color: #94a3b8; margin-top: 0.6rem; font-size: 0.95rem; }
+
+        .auth-tabs {
+            display: flex;
+            background: rgba(30, 41, 59, 0.5);
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.9rem;
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.4s;
+            font-size: 0.95rem;
+        }
+
+        .tab-btn.active {
+            background: #10b981;
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .form-group { text-align: right; margin-bottom: 1.4rem; }
+        .form-group label { display: block; margin-bottom: 0.6rem; color: #cbd5e1; font-weight: 600; font-size: 0.9rem; }
+        
+        .input-container { position: relative; }
+        .input-container i { position: absolute; right: 1.2rem; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 1.1rem; }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 3.2rem 1rem 1.2rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            border-color: #10b981;
+            background: rgba(15, 23, 15, 0.8);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1.1rem;
+            background: #10b981;
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.4s;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .back-link {
+            margin-top: 2rem;
+            display: block;
+            text-align: center;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .back-link:hover { color: #10b981; }
+
+        #register-form { display: none; }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            background: #1e293b;
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: none;
+            animation: slideDownToast 0.4s ease forwards;
+        }
+        @keyframes slideDownToast {
+            from { top: -50px; opacity: 0; }
+            to { top: 20px; opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="auth-card">
+        <div class="auth-header">
+            <img src="Logo/90310530168 (1).png" alt="ريتالكو">
+            <h1 id="main-title">أهلاً بك في ريتالكو</h1>
+            <p id="main-desc">سجل دخولك أو أنشئ حساباً لمتابعة طلبك</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="tab-btn active" id="tab-login">تسجيل الدخول</button>
+            <button class="tab-btn" id="tab-register">حساب جديد</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+            <div class="form-group">
+                <label>اسم المستخدم أو الجوال</label>
+                <div class="input-container">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="login-id" placeholder="أدخل بياناتك هنا" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <div class="input-container">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-pass" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">
+                دخول <i class="fa-solid fa-right-to-bracket"></i>
+            </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form">
+            <div class="form-group">
+                <label>الاسم الكامل</label>
+                <div class="input-container">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" id="reg-name" placeholder="أدخل اسمك الكريم" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>رقم الجوال</label>
+                <div class="input-container">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="reg-phone" placeholder="05xxxxxxxx" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <div class="input-container">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="password" id="reg-pass" placeholder="قوية ومؤمنة" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn" style="background: #ffffff; color: #020617;">
+                إنشاء حساب <i class="fa-solid fa-user-plus"></i>
+            </button>
+        </form>
+
+        <a href="index.html" class="back-link">← العودة للموقع الرئيسي</a>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const toastEl = document.getElementById('toast');
+
+        function showToast(msg, color = '#10b981') {
+            toastEl.innerText = msg;
+            toastEl.style.background = color;
+            toastEl.style.display = 'block';
+            setTimeout(() => { toastEl.style.display = 'none'; }, 3000);
+        }
+
+        tabLogin.onclick = () => {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        };
+
+        tabRegister.onclick = () => {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        };
+
+        const USERS_KEY = 'retalco_demo_users';
+        const getRegisteredUsers = () => JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+
+        registerForm.onsubmit = (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            const phone = document.getElementById('reg-phone').value;
+            const pass = document.getElementById('reg-pass').value;
+
+            const users = getRegisteredUsers();
+            if (users.find(u => u.phone === phone)) {
+                showToast('هذا الجوال مسجل مسبقاً! جرب تسجيل الدخول.', '#ef4444');
+                return;
+            }
+
+            users.push({ name, phone, pass });
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            showToast('تم إنشاء حسابك بنجاح! يمكنك الدخول الآن.');
+            tabLogin.click();
+        };
+
+        loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const identifier = document.getElementById('login-id').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if (identifier === 'admin' && pass === '123456') {
+                sessionStorage.setItem('isLoggedIn', 'true');
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            const users = getRegisteredUsers();
+            const user = users.find(u => (u.phone === identifier || u.name === identifier) && u.pass === pass);
+
+            if (user) {
+                localStorage.setItem('isUserLoggedIn', 'true');
+                localStorage.setItem('userName', user.name);
+                showToast('أهلاً بك مجدداً يا ' + user.name);
+                
+                const urlParams = new URLSearchParams(window.location.search);
+                const redirect = urlParams.get('redirect');
+                
+                setTimeout(() => {
+                    if (redirect === 'chat') {
+                        window.location.href = 'chat.html';
+                    } else if (document.referrer && !document.referrer.includes('login.html')) {
+                        window.location.href = document.referrer;
+                    } else {
+                        window.location.href = 'index.html';
+                    }
+                }, 1000);
+            } else {
+                showToast('بيانات الدخول غير صحيحة! يرجى إنشاء حساب اولاً.', '#ef4444');
+            }
+        };
+
+        if (window.location.search.includes('register=true')) tabRegister.click();
+    </script>
+</body>
+</html>

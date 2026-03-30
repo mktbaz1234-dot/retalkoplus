@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="شركة ريتالكو التجارية - المنصة الأفضل للخدمات الإلكترونية الحكومية والعامة في المملكة العربية السعودية.">
+    <title>شركة ريتالكو التجارية | للخدمات الإلكترونية</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body data-theme="light">
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <span data-trn-key="banner1">🎉 مرحباً بك في ريتالكو - منصتك الموثوقة لإنجاز المعاملات بسرعة وأمان عالٍ!</span>
+        <a href="#services" data-trn-key="banner2">اطلب خدمتك الآن</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <img src="Logo/90310530168 (1).png" alt="Logo" class="logo-img" onerror="this.style.display='none'">
+                <i class="fa-solid fa-desktop logo-icon-fallback"
+                    style="display:none; color:var(--primary); font-size:1.8rem;"></i>
+                <span data-trn-key="retalco">ريتالكو</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#home" class="active" data-trn-key="nav_home">الرئيسية</a>
+                <a href="#services" data-trn-key="nav_services">خدماتنا</a>
+                <a href="#features" data-trn-key="nav_features">مميزاتنا</a>
+                <a href="#contact" data-trn-key="nav_contact">تواصل معنا</a>
+                <a href="login.html" data-trn-key="login" class="nav-auth-link">تسجيل الدخول</a>
+                <a href="login.html?register=true" data-trn-key="register" class="nav-auth-link register-link">تسجيل</a>
+            </div>
+
+            <div class="nav-buttons">
+                <div style="display: flex; align-items: center; gap: 5px;">
+                    <i class="fa-solid fa-globe" style="color: var(--primary); font-size: 1.2rem;"></i>
+                    <select id="custom-lang-selector" class="lang-switcher-select">
+                        <option value="ar">العربية</option>
+                        <option value="en">English</option>
+                        <option value="ur">اردو</option>
+                    </select>
+                </div>
+                <button class="icon-btn" id="theme-toggle" aria-label="تبديل الوضع">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="القائمة">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobile-nav">
+        <a href="#home" class="mobile-link" data-trn-key="nav_home">الرئيسية</a>
+        <a href="#services" class="mobile-link" data-trn-key="nav_services">خدماتنا</a>
+        <a href="#features" class="mobile-link" data-trn-key="nav_features">مميزاتنا</a>
+        <a href="#contact" class="mobile-link" data-trn-key="nav_contact">تواصل معنا</a>
+        <hr style="border-color: var(--border-color); margin: 0.5rem 1rem;">
+        <a href="login.html" class="mobile-link" data-trn-key="login" style="color: var(--primary);">تسجيل الدخول</a>
+        <a href="login.html?register=true" class="mobile-link" data-trn-key="register"
+            style="color: var(--primary);">تسجيل حساب جديد</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="badge">
+                    <div class="badge-dot"></div>
+                    <span data-trn-key="hero_badge">خدمات موثوقة وآمنة 100%</span>
+                </div>
+                <h1 class="hero-title">
+                    <span data-trn-key="hero_title1">بوابة </span>
+                    <span class="text-gradient" data-trn-key="hero_title2">الخدمات الإلكترونية</span>
+                    <br>
+                    <span data-trn-key="hero_title3">المتكاملة في السعودية</span>
+                </h1>
+                <p class="hero-desc" data-trn-key="hero_desc">نقدم لك كافة الخدمات الإلكترونية الحكومية والعامة بكل
+                    احترافية، سرعة، وموثوقية عالية. مع ريتالكو أعمالك لا تتوقف، أتمم معاملاتك بضغطة زر.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary btn-large" data-trn-key="browse_services">تصفح
+                        الخدمات</a>
+                    <a href="chat.html" class="btn btn-secondary btn-large" data-trn-key="free_consultation">الاستشارات
+                        المجانية</a>
+                </div>
+                <div class="stats-row">
+                    <div class="stat-item">
+                        <span class="stat-num">+150</span>
+                        <span class="stat-text" data-trn-key="gov_service">خدمة حكومية</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">+5k</span>
+                        <span class="stat-text" data-trn-key="premium_client">عميل متميز</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num">24/7</span>
+                        <span class="stat-text" data-trn-key="continuous_support">دعم فني مستمر</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-ring ring-1"></div>
+                <div class="hero-ring ring-2"></div>
+                <div class="glass-card main-card">
+                    <i class="fa-solid fa-shield-halved card-icon"></i>
+                    <h3 data-trn-key="absher_services">خدمات أبشر</h3>
+                    <p data-trn-key="absher_desc">تجديد الإقامات، إصدار التأشيرات، والمزيد.</p>
+                </div>
+                <div class="glass-card float-card card-1">
+                    <i class="fa-solid fa-building-columns card-icon"></i>
+                    <span data-trn-key="qiwa_platform">منصة قوى</span>
+                </div>
+                <div class="glass-card float-card card-2">
+                    <i class="fa-solid fa-file-invoice-dollar card-icon"></i>
+                    <span data-trn-key="zakat_income">هيئة الزكاة والدخل</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"><span data-trn-key="our_services">خدماتنا </span> <span class="text-gradient"
+                        data-trn-key="electronic">الإلكترونية</span></h2>
+                <p class="section-desc" data-trn-key="services_desc">باقة متنوعة وشاملة من الخدمات الإلكترونية مصممة
+                    لتسهيل مسار أعمالك ومعاملاتك اليومية.</p>
+            </div>
+
+            <div class="services-filter">
+                <button class="filter-btn active" data-filter="all" data-trn-key="all">الكل</button>
+                <button class="filter-btn" data-filter="gov" data-trn-key="gov_services">خدمات حكومية</button>
+                <button class="filter-btn" data-filter="business" data-trn-key="business_services">خدمات أعمال</button>
+                <button class="filter-btn" data-filter="public" data-trn-key="public_services">خدمات عامة</button>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card" data-category="gov" id="srv-absher">
+                    <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3 class="service-title" data-trn-key="absher_business">أبشر وأبشر أعمال</h3>
+                    <p class="service-desc" data-trn-key="absher_business_desc">تجديد وإصدار الإقامات، الجوازات، تأشيرات
+                        الخروج والعودة، الاستعلامات، وتفويض المركبات بكل سهولة وسرعة.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#absher" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="gov" id="srv-makkah">
+                    <div class="service-icon"><i class="fa-solid fa-kaaba"></i></div>
+                    <h3 class="service-title" data-trn-key="makkah_permits">بوابة تصاريح دخول مكة</h3>
+                    <p class="service-desc" data-trn-key="makkah_permits_desc">إصدار تصاريح دخول العاصمة المقدسة
+                        للمقيمين والعمالة في موسم الحج والعمرة للشركات والأفراد.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#makkah" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="business" id="srv-ajeer">
+                    <div class="service-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <h3 class="service-title" data-trn-key="ajeer">منصة أجير</h3>
+                    <p class="service-desc" data-trn-key="ajeer_desc">إصدار وتجديد وتوثيق عقود العمل المؤقت، إعارة
+                        العمالة وتبادل الخدمات بين المنشآت بكل مرونة وموثوقية.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#ajeer" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="business" id="srv-qiwa">
+                    <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3 class="service-title" data-trn-key="qiwa_platform">منصة قوى</h3>
+                    <p class="service-desc" data-trn-key="qiwa_desc">توثيق العقود، إصدار التأشيرات المهنية وتأشيرات
+                        العمل، إعداد اللوائح الداخلية، وتحديث بيانات المنشأة.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#qiwa" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="business" id="srv-mudad">
+                    <div class="service-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                    <h3 class="service-title" data-trn-key="mudad">منصة مدد</h3>
+                    <p class="service-desc" data-trn-key="mudad_desc">إدارة الرواتب والأجور بكفاءة، رفع ملف حماية الأجور
+                        بانتظام، تسوية المستحقات وتقديم التوثيقات اللازمة.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#mudad" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="business" id="srv-commerce">
+                    <div class="service-icon"><i class="fa-solid fa-building"></i></div>
+                    <h3 class="service-title" data-trn-key="commerce_ministry">وزارة التجارة والبلدية</h3>
+                    <p class="service-desc" data-trn-key="commerce_desc">تأسيس الشركات، إصدار وتجديد السجلات، إصدار
+                        الرخص البلدية، وغيرها من الخدمات الحكومية الخاصة بالمنشآت.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#commerce" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="public" id="srv-traffic">
+                    <div class="service-icon"><i class="fa-solid fa-car"></i></div>
+                    <h3 class="service-title" data-trn-key="traffic_services">الخدمات المرورية (المرور)</h3>
+                    <p class="service-desc" data-trn-key="traffic_desc">جميع الخدمات المرورية بدون استثناء: نقل الملكية،
+                        تجديد الاستمارة، المبايعات، الاستعلام عن المخالفات والتأمين وتفويض المركبات.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#traffic" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="public" id="srv-driving">
+                    <div class="service-icon"><i class="fa-solid fa-id-card"></i></div>
+                    <h3 class="service-title" data-trn-key="driving_licenses">رخص القيادة والكشف الطبي</h3>
+                    <p class="service-desc" data-trn-key="driving_desc">إصدار وتجديد رخص القيادة بجميع فئاتها، حجز
+                        مواعيد دله للمرور، والرخص الدولية، وإتمام الكشوفات الطبية والموافقات.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#misc" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="gov" id="srv-passport">
+                    <div class="service-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3 class="service-title" data-trn-key="passport_services">خدمات الجوازات</h3>
+                    <p class="service-desc" data-trn-key="passport_desc">جميع خدمات الجوازات بدون استثناء: إصدار وتجديد
+                        وتصاريح السفر، تأشيرات الخروج والعودة، بلاغ التغيب ونقل المعلومات.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#absher" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="public" id="srv-insurance">
+                    <div class="service-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3 class="service-title" data-trn-key="insurance_services">خدمات التأمين</h3>
+                    <p class="service-desc" data-trn-key="insurance_desc">جميع خدمات التأمين الشاملة و ضد الغير: تأمين
+                        المركبات، التأمين الطبي، وتأمين السفر وتجديد الوثائق.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#misc" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="gov" id="srv-najiz">
+                    <div class="service-icon"><i class="fa-solid fa-gavel"></i></div>
+                    <h3 class="service-title" data-trn-key="najiz">خدمات منصة ناجز</h3>
+                    <p class="service-desc" data-trn-key="najiz_desc">جميع الخدمات العدلية والقضائية: رفع الدعاوى،
+                        الوكالات، الإفراغ العقاري، التنفيذ، والإنهاءات بكل خصوصية وموثوقية.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#najiz" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+
+                <div class="service-card" data-category="public" id="srv-other">
+                    <div class="service-icon"><i class="fa-solid fa-circle-plus"></i></div>
+                    <h3 class="service-title" data-trn-key="other_services">خدمات عامة متفرقة</h3>
+                    <p class="service-desc" data-trn-key="other_desc">لا تجد خدمتك ضمن القائمة؟ نقدم كافة الخدمات
+                        الحكومية والتجارية والعامة الأخرى. فقط راسلنا بطلبك وسنقوم بخدمتك.</p>
+                    <div class="service-footer">
+                        <button class="btn btn-primary btn-full btn-order" data-trn-key="order_service">اطلب
+                            الخدمة</button>
+                        <a href="services.html#misc" class="btn btn-sm btn-outline btn-full"
+                            data-trn-key="service_details">تفاصيل الخدمة</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container features-wrapper">
+            <div class="features-content">
+                <h2 class="section-title"><span data-trn-key="why_us">لماذا نحن </span> <span class="text-gradient"
+                        data-trn-key="your_first_choice">خيارك الأول؟</span></h2>
+                <p data-trn-key="why_us_desc">نحن نلتزم بتقديم تجربة استثنائية توفر وقتك وجهدك من خلال منصة واحدة موحدة.
+                </p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="f-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="f-text">
+                            <h4 data-trn-key="speed">سرعة في التنفيذ</h4>
+                            <p data-trn-key="speed_desc">نضمن إنجاز طلباتك في وقت قياسي باستخدام أحدث التقنيات.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="f-icon"><i class="fa-solid fa-user-lock"></i></div>
+                        <div class="f-text">
+                            <h4 data-trn-key="security">أمان وخصوصية تامة</h4>
+                            <p data-trn-key="security_desc">بياناتك محمية بأعلى معايير التشفير والأمان العالمية.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="f-icon"><i class="fa-solid fa-headset"></i></div>
+                        <div class="f-text">
+                            <h4 data-trn-key="support">دعم متواصل</h4>
+                            <p data-trn-key="support_desc">فريقنا المختص متواجد على مدار الساعة للرد على استفساراتك.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="f-icon"><i class="fa-solid fa-tags"></i></div>
+                        <div class="f-text">
+                            <h4 data-trn-key="prices">أسعار تنافسية</h4>
+                            <p data-trn-key="prices_desc">نقدم أفضل الخدمات بأسعار مرنة وتنافسية تناسب الجميع.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="features-image-col">
+                <img src="img/dashboard.png" alt="Features" class="mockup-img" onerror="this.style.display='none'">
+                <div class="mockup-overlay"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="cta-card">
+                <h2 data-trn-key="ready">هل أنت مستعد لإنجاز معاملاتك؟</h2>
+                <p data-trn-key="ready_desc">تواصل معنا الآن وسيتولى فريقنا المختص إنهاء كافة متطلباتك بكفاءة عالية.</p>
+                <div class="cta-buttons">
+                    <a href="https://wa.me/966555482290" class="btn btn-primary btn-large" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> <span data-trn-key="whatsapp">تواصل عبر الواتساب</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <a href="index.html" class="logo" style="margin-bottom: 1.5rem;">
+                        <img src="Logo/90310530168 (1).png" alt="Logo" class="logo-img">
+                        <span style="color: #fff;" data-trn-key="retalco">ريتالكو</span>
+                    </a>
+                    <p data-trn-key="footer_desc">المنصة الرائدة في المملكة العربية السعودية لتقديم كافة الخدمات
+                        الإلكترونية الحكومية والعامة بكل موثوقية واحترافية.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/966555482290" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#"><i class="fa-brands fa-snapchat"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 data-trn-key="quick_links">روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#home" data-trn-key="nav_home">الرئيسية</a></li>
+                        <li><a href="#services" data-trn-key="nav_services">خدماتنا</a></li>
+                        <li><a href="chat.html" data-trn-key="faq">الأسئلة الشائعة</a></li>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-trn-key="top_services">أهم الخدمات</h4>
+                    <ul>
+                        <li><a href="#" data-trn-key="absher_platform">منصة أبشر</a></li>
+                        <li><a href="#" data-trn-key="qiwa_platform">منصة قوى</a></li>
+                        <li><a href="#" data-trn-key="mudad">منصة مدد</a></li>
+                        <li><a href="#" data-trn-key="ajeer">منصة أجير</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4 data-trn-key="nav_contact">تواصل معنا</h4>
+                    <ul class="contact-info">
+                        <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 55 548 2290</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 53 357 7321</span></li>
+                        <li><i class="fa-solid fa-phone"></i> <span dir="ltr">+966 55 078 2779</span></li>
+                        <li><i class="fa-solid fa-envelope"></i> altakafulalarabi@gmail.com</li>
+                        <li><i class="fa-solid fa-location-dot"></i> <span data-trn-key="makkah">مكة المكرمة، المملكة
+                                العربية السعودية</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-trn-key="copyright">© 2024 منصة شركة ريتالكو التجارية للخدمات الإلكترونية. جميع الحقوق محفوظة.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Modal -->
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="modal-title" data-trn-key="order_title">طلب خدمة</h3>
+            <p class="modal-sub" data-trn-key="order_sub">يرجى تعبئة البيانات التالية وسنقوم بالتواصل معك فوراً.</p>
+            <form id="order-form">
+                <div class="form-group">
+                    <label data-trn-key="full_name">الاسم الكامل</label>
+                    <input type="text" id="order-name" data-trn-placeholder="enter_name" placeholder="أدخل اسمك الكريم"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label data-trn-key="phone_number">رقم الجوال</label>
+                    <input type="tel" id="order-phone" placeholder="05xxxxxxxx" required>
+                </div>
+                <div class="form-group">
+                    <label data-trn-key="req_service_label">الخدمة المطلوبة</label>
+                    <select id="order-service" required>
+                        <option value="" data-trn-key="choose_service">اختر الخدمة...</option>
+                        <option data-trn-key="absher_business">أبشر وأبشر أعمال</option>
+                        <option data-trn-key="makkah_permits">بوابة تصاريح دخول مكة</option>
+                        <option data-trn-key="ajeer">منصة أجير</option>
+                        <option data-trn-key="qiwa_platform">منصة قوى</option>
+                        <option data-trn-key="mudad">منصة مدد</option>
+                        <option data-trn-key="commerce_ministry">وزارة التجارة والبلدية</option>
+                        <option data-trn-key="traffic_services">الخدمات المرورية</option>
+                        <option data-trn-key="driving_licenses">رخص القيادة والكشف الطبي</option>
+                        <option data-trn-key="passport_services">خدمات الجوازات</option>
+                        <option data-trn-key="insurance_services">خدمات التأمين</option>
+                        <option data-trn-key="najiz">خدمات منصة ناجز</option>
+                        <option data-trn-key="other_services">خدمات عامة متفرقة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-trn-key="order_details">تفاصيل الطلب (اختياري)</label>
+                    <textarea id="order-details" rows="3" data-trn-placeholder="add_details"
+                        placeholder="أضف أي تفاصيل إضافية هنا..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" data-trn-key="confirm_order">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <a href="chat.html" class="floating-chat" aria-label="المحادثة الفورية">
+        <i class="fa-solid fa-comments"></i>
+    </a>
+    <a href="https://wa.me/966555482290" target="_blank" class="floating-whatsapp" aria-label="تواصل معنا عبر الواتساب"
+        style="bottom: 100px;">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Initial Login Prompt Modal -->
+    <div class="modal-overlay" id="initial-login-prompt" style="display: none; align-items: center; justify-content: center; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); z-index: 9999; backdrop-filter: blur(5px);">
+        <div class="modal-content" style="background: var(--card-glass, #1e293b); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1); position: relative; text-align: center; max-width: 400px; width: 90%; color: #fff;">
+            <button id="close-initial-prompt" style="position: absolute; top: 15px; left: 15px; background: transparent; border: none; font-size: 1.5rem; color: #94a3b8; cursor: pointer;"><i class="fa-solid fa-xmark"></i></button>
+            <i class="fa-solid fa-user-circle" style="font-size: 4rem; color: #10b981; margin-bottom: 1rem;"></i>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;" data-trn-key="login_required">تسجيل الدخول يمنحك تجربة أفضل</h3>
+            <p style="color: #cbd5e1; margin-bottom: 2rem;" data-trn-key="login_required_desc">سجل دخولك الآن للوصول إلى كافة الخدمات والميزات بشكل كامل، ومتابعة طلباتك بكل سهولة.</p>
+            <a href="login.html" class="btn btn-primary btn-full" style="display: inline-block; padding: 1rem;" data-trn-key="login_now">سجل دخولك الآن</a>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

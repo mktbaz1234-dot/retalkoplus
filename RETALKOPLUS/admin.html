@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الموظف | ريتالكو</title>
+    <script>
+        // Basic Security Check
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        // Sync theme with main site
+        const currentTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', currentTheme);
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            height: 100vh;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            overflow: hidden;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* Sidebar Admin */
+        .admin-sidebar {
+            background: var(--card-bg);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem 0;
+            z-index: 10;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-logo {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            text-align: right;
+            position: relative;
+        }
+        
+        .admin-logo h2 {
+            background: var(--gradient-primary);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin: 0 0 5px 0;
+        }
+
+        .nav-menu {
+            margin-top: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--primary-main);
+            background: var(--primary-glow);
+            transform: translateX(-5px);
+            box-shadow: inset 0 0 0 1px rgba(0, 226, 137, 0.2);
+        }
+        
+        .nav-item:hover i {
+            transform: scale(1.1);
+        }
+
+        /* Main Dashboard */
+        .admin-content {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 1;
+            background: var(--bg-main);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .chat-container {
+            flex: 1;
+            min-height: 0;
+            background: var(--card-bg);
+            border-radius: 28px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .users-list {
+            width: 350px;
+            flex-shrink: 0;
+            border-left: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+            overflow-y: auto;
+        }
+
+        .user-block {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .user-block:hover {
+            background: rgba(0, 0, 0, 0.03);
+            transform: translateX(-3px);
+        }
+
+        [data-theme='dark'] .user-block:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .user-block.active {
+            background: var(--primary-glow);
+        }
+        
+        .user-block.active::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 15%;
+            height: 70%;
+            width: 4px;
+            background: var(--gradient-primary);
+            border-radius: 4px 0 0 4px;
+        }
+
+        .chat-area {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            background: transparent;
+        }
+
+        .chat-header-admin {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+            flex-shrink: 0;
+        }
+
+        .chat-body-admin {
+            flex: 1;
+            min-height: 0;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            scroll-behavior: smooth;
+        }
+
+        .msg-bubble {
+            max-width: 70%;
+            padding: 1.2rem;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .msg-bubble img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .msg-bubble.client { 
+            align-self: flex-start; /* Right in RTL */
+            background: var(--bg-secondary); 
+            color: var(--text-main); 
+            border: 1px solid var(--border-color);
+            border-bottom-right-radius: 6px;
+        }
+        .msg-bubble.admin { 
+            align-self: flex-end; /* Left in RTL */
+            background: var(--gradient-primary); 
+            color: #070A11; 
+            font-weight: 500;
+            border-bottom-left-radius: 6px;
+        }
+
+        .chat-input-row {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            gap: 1.2rem;
+            background: var(--bg-secondary);
+            flex-shrink: 0;
+        }
+
+        .chat-input-row input {
+            flex: 1;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            padding: 1rem 1.5rem;
+            color: var(--text-main);
+            outline: none;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .chat-input-row input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 226, 137, 0.1);
+        }
+
+        .btn-send {
+            background: var(--gradient-primary);
+            border: none;
+            color: #070A11;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 0 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+        
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(0, 226, 137, 0.4);
+        }
+
+        .badge {
+            background: #EF4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4);
+        }
+        
+        .attach-btn-admin {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .attach-btn-admin:hover {
+            background: var(--primary-glow);
+            color: var(--primary-main);
+            border-color: var(--primary-main);
+        }
+
+        /* Responsive Admin */
+        @media (max-width: 1024px) {
+            body { grid-template-columns: 1fr; }
+            .admin-sidebar { display: none; }
+            .chat-container { grid-template-columns: 1fr; }
+            .users-list { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .admin-content { padding: 1.5rem; height: 100vh; overflow: auto;}
+            .chat-container { height: 600px; }
+            .chat-header-admin h3 { font-size: 1.1rem; }
+            .msg-bubble { max-width: 85%; }
+            .chat-input-row { padding: 1rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <h2 style="color: #10b981; margin-bottom: 5px;">لوحة الموظف</h2>
+            <span style="font-size: 0.8rem; color: #94a3b8;">متصل باسم: أحمد</span>
+            <div style="margin-top: 15px; display: flex; align-items: center; justify-content: flex-end; gap: 8px;">
+                <i class="fa-solid fa-globe" style="color: var(--primary); font-size: 1.2rem;"></i>
+                <select id="custom-lang-selector" class="lang-switcher-select" style="padding: 4px 8px; font-size: 0.85rem; border-radius: 6px;">
+                    <option value="ar">العربية</option>
+                    <option value="en">English</option>
+                    <option value="ur">اردو</option>
+                </select>
+            </div>
+        </div>
+        <div class="nav-menu" id="admin-nav-menu">
+            <a href="#" class="nav-item active"><i class="fa-solid fa-comments"></i> مركز الرسائل <span class="badge" id="unread-count">0</span></a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-list-check"></i> الطلبات الحالية</a>
+            <a href="#" class="nav-item"><i class="fa-solid fa-users"></i> قاعدة البيانات</a>
+            <a href="#" id="logout-btn" class="nav-item" style="margin-top: auto; color: #ef4444;"><i class="fa-solid fa-power-off"></i> خروج</a>
+        </div>
+    </aside>
+
+    <main class="admin-content">
+        <div style="margin-bottom: 2rem;">
+            <h1 id="admin-main-title">مرحباً بك مجدداً 👋</h1>
+            <p style="color: #94a3b8;" id="admin-main-desc">هنا يمكنك متابعة محادثات العملاء في الوقت الفعلي.</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="users-list">
+                <div class="user-block active">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                        <strong>عميل جديد</strong>
+                        <span style="font-size: 0.7rem; color: #10b981;">● متصل</span>
+                    </div>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 5px;" id="last-msg-preview">لا يوجد رسائل بعد...</p>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header-admin">
+                    <h3>محمد العتيبي (أبشر وأعمال)</h3>
+                    <div style="display: flex; gap: 10px;">
+                        <button id="btn-delete-selected" class="btn btn-outline btn-sm" style="color: #ef4444; border-color: #ef4444; cursor: pointer; display: none;"><i class="fa-solid fa-trash"></i> حذف المحدد</button>
+                        <button id="btn-details" class="btn btn-outline btn-sm" style="color: #94a3b8; border-color: #334155; cursor: pointer;"><i class="fa-solid fa-info-circle"></i> التفاصيل</button>
+                    </div>
+                </div>
+
+                <div class="chat-body-admin" id="chat-body">
+                    <!-- Messages will appear here -->
+                </div>
+
+                <div class="chat-input-row">
+                    <button class="attach-btn-admin" id="admin-attach-btn" title="إرفاق ملف أو صورة"><i class="fa-solid fa-paperclip"></i></button>
+                    <input type="text" id="admin-input" placeholder="اكتب ردك للعميل هنا...">
+                    <button class="btn-send" id="admin-send-btn">إرسال <i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="orders-container" style="display: none; background: var(--card-bg); border-radius: 28px; border: 1px solid var(--border-color); padding: 2rem; flex: 1; min-height: 0; overflow-y: auto; box-shadow: var(--shadow-sm);">
+            <table style="width: 100%; border-collapse: collapse; text-align: right;">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                        <th style="padding: 1rem;">رقم الطلب</th>
+                        <th style="padding: 1rem;">العميل</th>
+                        <th style="padding: 1rem;">الخدمة</th>
+                        <th style="padding: 1rem;">الحالة</th>
+                        <th style="padding: 1rem;">الإجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-main);">
+                        <td style="padding: 1rem;">#REQ-9012</td>
+                        <td style="padding: 1rem;">محمد العتيبي</td>
+                        <td style="padding: 1rem;">تجديد إقامة (أبشر)</td>
+                        <td style="padding: 1rem;"><span style="background: rgba(239, 68, 68, 0.2); color: #ef4444; padding: 5px 10px; border-radius: 12px; font-size: 0.85rem;">قيد التنفيذ</span></td>
+                        <td style="padding: 1rem;"><button style="background: rgba(0, 226, 137, 0.1); color: #00b875; border: 1px solid #00b875; border-radius: 8px; padding: 5px 10px; cursor: pointer;">تحديث</button></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-main);">
+                        <td style="padding: 1rem;">#REQ-9013</td>
+                        <td style="padding: 1rem;">سالم أحمد</td>
+                        <td style="padding: 1rem;">إصدار رخصة عمل</td>
+                        <td style="padding: 1rem;"><span style="background: rgba(16, 185, 129, 0.2); color: #10b981; padding: 5px 10px; border-radius: 12px; font-size: 0.85rem;">مكتمل</span></td>
+                        <td style="padding: 1rem;"><button style="background: rgba(0, 226, 137, 0.1); color: #00b875; border: 1px solid #00b875; border-radius: 8px; padding: 5px 10px; cursor: pointer;">عرض</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="database-container" style="display: none; background: var(--card-bg); border-radius: 28px; border: 1px solid var(--border-color); padding: 2rem; flex: 1; min-height: 0; overflow-y: auto; box-shadow: var(--shadow-sm);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); text-align: center;">
+                    <i class="fa-solid fa-users" style="font-size: 2rem; color: #10b981; margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">العملاء المسجلين</h4>
+                    <p style="font-size: 1.5rem; font-weight: bold; color: #00b875;" id="db-total-users">0</p>
+                </div>
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); text-align: center;">
+                    <i class="fa-solid fa-file-invoice" style="font-size: 2rem; color: #3b82f6; margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">الطلبات المنجزة</h4>
+                    <p style="font-size: 1.5rem; font-weight: bold; color: #3b82f6;">8,930</p>
+                </div>
+                <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--border-color); text-align: center;">
+                    <i class="fa-solid fa-folder-open" style="font-size: 2rem; color: #f59e0b; margin-bottom: 1rem;"></i>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">الملفات المؤرشفة</h4>
+                    <p style="font-size: 1.5rem; font-weight: bold; color: #f59e0b;">12,054</p>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 1rem; color: var(--text-main);">سجل العملاء والبيانات</h3>
+            <table style="width: 100%; border-collapse: collapse; text-align: right;" id="db-users-table">
+                <thead>
+                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-muted);">
+                        <th style="padding: 1rem;">الاسم</th>
+                        <th style="padding: 1rem;">الجوال</th>
+                        <th style="padding: 1rem;">كلمة المرور المشفرة</th>
+                    </tr>
+                </thead>
+                <tbody id="db-users-body">
+                    <!-- JS fills this -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        const chatBody = document.getElementById('chat-body');
+        const adminInput = document.getElementById('admin-input');
+        const sendBtn = document.getElementById('admin-send-btn');
+        const unreadBadge = document.getElementById('unread-count');
+        const preview = document.getElementById('last-msg-preview');
+
+        let selectedMessages = new Set();
+
+        function toggleCheckbox(index) {
+            if (selectedMessages.has(index)) {
+                selectedMessages.delete(index);
+            } else {
+                selectedMessages.add(index);
+            }
+            const btn = document.getElementById('btn-delete-selected');
+            if (selectedMessages.size > 0) btn.style.display = 'inline-flex';
+            else btn.style.display = 'none';
+        }
+
+        document.getElementById('btn-delete-selected').addEventListener('click', () => {
+             if(confirm('هل أنت متأكد من حذف الرسائل المحددة؟')) {
+                 let chats = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+                 let sortedIndexes = Array.from(selectedMessages).sort((a,b) => b - a);
+                 sortedIndexes.forEach(idx => chats.splice(idx, 1));
+                 localStorage.setItem('retalco_chat_sync', JSON.stringify(chats));
+                 selectedMessages.clear();
+                 document.getElementById('btn-delete-selected').style.display = 'none';
+                 reloadMessages();
+             }
+        });
+
+        function deleteMsg(index) {
+            if(confirm('هل أنت متأكد من حذف هذه الرسالة؟')) {
+                const chats = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+                chats.splice(index, 1);
+                localStorage.setItem('retalco_chat_sync', JSON.stringify(chats));
+                reloadMessages();
+            }
+        }
+
+        function replyToMsg(index) {
+            const chats = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+            const msg = chats[index];
+            const cleanText = msg.text.replace(/<[^>]*>?/gm, '').substring(0,30);
+            adminInput.value = `[رد على: ${cleanText}...] \n\n`;
+            adminInput.focus();
+        }
+
+        function reloadMessages() {
+            const chats = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+            chatBody.innerHTML = '';
+            
+            let unreadMessagesCount = 0;
+            chats.forEach((msg, index) => {
+                const bubble = document.createElement('div');
+                bubble.className = `msg-bubble ${msg.sender}`; 
+                
+                let isChecked = selectedMessages.has(index) ? 'checked' : '';
+                let actionsHTML = '';
+
+                if(msg.sender === 'client') {
+                     actionsHTML = `<div style="text-align: left; margin-top: 8px; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 5px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <input type="checkbox" onchange="toggleCheckbox(${index})" ${isChecked} style="cursor:pointer; transform: scale(1.2);" title="تحديد للحذف">
+                        </div>
+                        <div>
+                            <button onclick="replyToMsg(${index})" style="background:none; border:none; color: var(--primary-main); font-weight: bold; cursor:pointer; margin-left: 10px;"><i class="fa-solid fa-reply"></i> رد</button>
+                            <button onclick="deleteMsg(${index})" style="background:none; border:none; color: #ef4444; font-weight: bold; cursor:pointer;"><i class="fa-solid fa-trash"></i> حذف</button>
+                        </div>
+                     </div>`;
+                } else {
+                     actionsHTML = `<div style="text-align: right; margin-top: 8px; font-size: 0.8rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 5px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <button onclick="deleteMsg(${index})" style="background:none; border:none; color: #ef4444; font-weight: bold; cursor:pointer;"><i class="fa-solid fa-trash"></i> حذف</button>
+                        </div>
+                        <div>
+                            <input type="checkbox" onchange="toggleCheckbox(${index})" ${isChecked} style="cursor:pointer; transform: scale(1.2);" title="تحديد للحذف">
+                        </div>
+                     </div>`;
+                }
+
+                bubble.innerHTML = msg.text + actionsHTML;
+                chatBody.appendChild(bubble);
+
+                if(msg.sender === 'client' && !msg.readByAdmin) unreadMessagesCount++;
+            });
+
+            if(chats.length > 0) {
+                preview.innerText = chats[chats.length - 1].text.substring(0, 30) + '...';
+            }
+
+            unreadBadge.innerText = unreadMessagesCount;
+            unreadBadge.style.display = unreadMessagesCount > 0 ? 'inline-block' : 'none';
+            requestAnimationFrame(() => {
+                chatBody.scrollTo({ top: chatBody.scrollHeight, left: 0, behavior: 'smooth' });
+            });
+        }
+
+        function sendReply(textInput) {
+            const text = textInput || adminInput.value.trim();
+            if(!text) return;
+
+            const chats = JSON.parse(localStorage.getItem('retalco_chat_sync') || '[]');
+            
+            // Mark all client messages as read
+            chats.forEach(m => { if(m.sender === 'client') m.readByAdmin = true; });
+
+            chats.push({
+                text: text,
+                sender: 'admin',
+                timestamp: Date.now(),
+                readByClient: false
+            });
+
+            localStorage.setItem('retalco_chat_sync', JSON.stringify(chats));
+            adminInput.value = '';
+            reloadMessages();
+        }
+
+        sendBtn.addEventListener('click', () => sendReply());
+        adminInput.addEventListener('keypress', (e) => {
+            if(e.key === 'Enter') sendReply();
+        });
+
+        // Loop to check for new messages from client
+        setInterval(reloadMessages, 1000);
+        reloadMessages();
+
+        // Admin Attach button
+        document.getElementById('admin-attach-btn').onclick = () => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = 'image/*,video/*,.pdf,.doc';
+            input.onchange = (e) => {
+                if(e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    if (file.type.startsWith('image/')) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            sendReply(`<img src="${event.target.result}" style="max-width:200px; display:block; border-radius:10px;" />`);
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        sendReply(`📄 تم إرفاق ملف: ${file.name}`);
+                    }
+                }
+            };
+            input.click();
+        };
+
+        // Make nav links work visually
+        const navMenu = document.getElementById('admin-nav-menu');
+        const mainTitle = document.getElementById('admin-main-title');
+        const mainDesc = document.getElementById('admin-main-desc');
+        navMenu.querySelectorAll('.nav-item:not(#logout-btn)').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                navMenu.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+                
+                if(item.innerText.includes('مركز الرسائل')) {
+                    mainTitle.innerText = 'مرحباً بك مجدداً 👋';
+                    mainDesc.innerText = 'هنا يمكنك متابعة محادثات العملاء في الوقت الفعلي.';
+                    document.querySelector('.chat-container').style.display = 'grid';
+                    document.getElementById('orders-container').style.display = 'none';
+                    document.getElementById('database-container').style.display = 'none';
+                } else if(item.innerText.includes('الطلبات الحالية')) {
+                    mainTitle.innerText = 'الطلبات الحالية 📋';
+                    mainDesc.innerText = 'استعرض وأدر أحدث الطلبات من العملاء.';
+                    document.querySelector('.chat-container').style.display = 'none';
+                    document.getElementById('orders-container').style.display = 'block';
+                    document.getElementById('database-container').style.display = 'none';
+                } else if(item.innerText.includes('قاعدة البيانات')) {
+                    mainTitle.innerText = 'قاعدة البيانات 🗄️';
+                    mainDesc.innerText = 'إدارة بيانات العملاء والخدمات والملفات المرفقة.';
+                    document.querySelector('.chat-container').style.display = 'none';
+                    document.getElementById('orders-container').style.display = 'none';
+                    document.getElementById('database-container').style.display = 'block';
+                    loadDatabase(); // Load the database data 
+                }
+            });
+        });
+        
+        // Load Database Logic
+        function loadDatabase() {
+            const users = JSON.parse(localStorage.getItem('retalco_demo_users') || '[]');
+            document.getElementById('db-total-users').innerText = users.length;
+            const tbody = document.getElementById('db-users-body');
+            tbody.innerHTML = '';
+            
+            if (users.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding: 2rem; color: var(--text-muted);">لا توجد أي بيانات مسجلة في قاعدة البيانات حالياً.</td></tr>`;
+            } else {
+                users.forEach(u => {
+                    tbody.innerHTML += `
+                    <tr style="border-bottom: 1px solid var(--border-color); color: var(--text-main);">
+                        <td style="padding: 1rem; font-weight:500;">${u.name}</td>
+                        <td style="padding: 1rem;" dir="ltr">${u.phone}</td>
+                        <td style="padding: 1rem; color: var(--text-muted);">••••${u.pass.substring(u.pass.length - 2)}</td>
+                    </tr>`;
+                });
+            }
+        }
+
+        // Add action for Details button
+        document.getElementById('btn-details').addEventListener('click', () => {
+            alert('بيانات العميل:\nالاسم: محمد العتيبي\nالجوال: 05xxxxxxx\nرقم الهوية: 1xxxxxxxxx');
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.removeItem('isLoggedIn');
+            window.location.href = 'login.html';
+        });
+
+    </script>
+</body>
+
+</html>
